@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resell Kit — Reseller Pack</title>
+<meta name="theme-color" content="#08090c">
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --bg:#08090c; --card:#13171e; --card2:#1a1f28; --line:#252c37;
+  --text:#f1f4f8; --mute:#9aa5b2;
+  --ice:#9fd8ff; --coral:#ff7a6b; --lime:#c8ff5a; --violet:#b89bff; --amber:#ffc65a; --mint:#5affc8;
+  --acc:var(--ice);
+  --head:-apple-system,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --body:-apple-system,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Consolas,"Roboto Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--body);overflow:hidden;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+::selection{background:var(--acc);color:#000}
+
+/* deck */
+.deck{position:fixed;inset:0;display:flex;transition:transform .7s cubic-bezier(.65,0,.35,1);will-change:transform;backface-visibility:hidden}
+.slide{flex:0 0 100vw;width:100vw;height:100%;position:relative;overflow:hidden;contain:layout paint}
+.slide .inner{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:84px clamp(18px,6vw,90px) 110px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#2a323d transparent}
+.slide .wrap{max-width:1100px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.slide .wrap.wtop{justify-content:flex-start}
+
+/* rich backgrounds */
+.blob{position:absolute;border-radius:50%;pointer-events:none;opacity:.5}
+.b1{width:80vmax;height:80vmax;right:-35vmax;top:-40vmax;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 55%,transparent) 0%,transparent 62%)}
+.b2{width:60vmax;height:60vmax;left:-28vmax;bottom:-32vmax;background:radial-gradient(circle,color-mix(in srgb,var(--acc2,#5fb8f5) 40%,transparent) 0%,transparent 62%);opacity:.35}
+.gridbg{position:absolute;inset:0;pointer-events:none;opacity:.22;
+  background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px;
+  mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 75%)}
+.bignum{position:absolute;right:-2vw;bottom:-6vh;font-family:var(--head);font-weight:900;font-size:clamp(220px,42vw,560px);line-height:.8;color:transparent;-webkit-text-stroke:2px #ffffff10;pointer-events:none;user-select:none}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}100%{transform:translate(0,0)}}
+
+/* chapter colours */
+[data-c="1"]{--acc:var(--ice);--acc2:#3d7cff}
+[data-c="2"]{--acc:var(--coral);--acc2:#ff3d8b}
+[data-c="3"]{--acc:var(--lime);--acc2:#2fd38a}
+[data-c="4"]{--acc:var(--violet);--acc2:#ff5ad1}
+[data-c="5"]{--acc:var(--amber);--acc2:#ff7a3d}
+[data-c="6"]{--acc:var(--mint);--acc2:#3dc8ff}
+[data-c="q"]{--acc:#ffffff;--acc2:#9fd8ff}
+
+/* type */
+.kick{font-family:var(--mono);font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.kick::before{content:"";width:26px;height:1px;background:var(--acc)}
+h1,h2,h3{font-family:var(--head);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.95}
+h1{font-size:clamp(52px,11vw,150px)}
+h2{font-size:clamp(36px,6.4vw,86px);margin-bottom:22px}
+h3{font-size:clamp(18px,2.2vw,24px);line-height:1.05}
+em{font-style:normal;color:var(--acc)}
+.lead{font-size:clamp(16px,2vw,20px);color:var(--mute);max-width:680px;line-height:1.5}
+p{line-height:1.55}
+.sticker{display:inline-block;background:var(--acc);color:#07080a;font-family:var(--head);font-weight:900;text-transform:uppercase;font-size:13px;letter-spacing:.06em;padding:8px 14px;border-radius:8px;transform:rotate(-3deg);box-shadow:0 10px 30px -8px var(--acc)}
+
+/* in-animations */
+.slide .a{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.slide.on .a{opacity:1;transform:none}
+.slide.on .a:nth-child(2){transition-delay:.08s}.slide.on .a:nth-child(3){transition-delay:.16s}.slide.on .a:nth-child(4){transition-delay:.24s}.slide.on .a:nth-child(5){transition-delay:.32s}.slide.on .a:nth-child(6){transition-delay:.4s}
+.stag>*{opacity:0;transform:translateY(24px) scale(.97);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.slide.on .stag>*{opacity:1;transform:none}
+.slide.on .stag>*:nth-child(1){transition-delay:.25s}.slide.on .stag>*:nth-child(2){transition-delay:.32s}.slide.on .stag>*:nth-child(3){transition-delay:.39s}.slide.on .stag>*:nth-child(4){transition-delay:.46s}.slide.on .stag>*:nth-child(5){transition-delay:.53s}.slide.on .stag>*:nth-child(6){transition-delay:.6s}.slide.on .stag>*:nth-child(7){transition-delay:.67s}.slide.on .stag>*:nth-child(8){transition-delay:.74s}.slide.on .stag>*:nth-child(n+9){transition-delay:.8s}
+
+/* components */
+.grid{display:grid;gap:14px;margin-top:26px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:24px;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--acc),transparent 70%)}
+@media(hover:hover){.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}}
+.card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);margin-bottom:16px}
+.card .ic svg{width:22px;height:22px;fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card p{color:var(--mute);font-size:15px;margin-top:8px}
+.card .n{font-family:var(--mono);font-size:11px;color:var(--acc);letter-spacing:.15em}
+.big{font-family:var(--head);font-weight:900;font-size:clamp(40px,6vw,64px);color:var(--acc);line-height:1}
+.formula{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.formula span{padding:14px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:700}
+.formula b{font-family:var(--head);font-size:26px;color:var(--acc)}
+.formula span.res{background:var(--acc);color:#07080a;border-color:var(--acc)}
+.mono{font-family:var(--mono)}
+.tagchip{display:inline-block;font-family:var(--mono);font-size:12px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);margin:3px 4px 3px 0}
+.note{margin-top:22px;border-left:3px solid var(--acc);background:var(--card);border-radius:12px;padding:16px 18px;color:#cfd7e0;font-size:15px;max-width:760px}
+.note b{color:var(--text)}
+.split{display:grid;gap:30px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr}}
+
+
+/* pack slide */
+const SUPPORT_URL = "https://t.me/xdhtgxd"; // support: Telegram @xdhtgxd, email silkvaultuser@gmail.com
+$('#supportBtn').href = SUPPORT_URL;
+$('#goCh1').onclick = () => go(slides.findIndex(s => s.dataset.ch && s.dataset.ch.startsWith('Chapter 1')));
+/* calculator */
+.calc{display:grid;gap:12px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.calc label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-family:var(--mono);color:var(--mute);letter-spacing:.08em}
+.calc input{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:20px;font-weight:800;width:100%}
+.calc input:focus{outline:2px solid var(--acc);border-color:transparent}
+.result{margin-top:18px;border-radius:20px;padding:24px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#07080a;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.result .v{font-family:var(--head);font-weight:900;font-size:clamp(46px,8vw,80px);line-height:1}
+.result small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.15em;opacity:.7}
+
+/* checklist */
+.check{display:grid;gap:10px;margin-top:22px}
+.check button{display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;transition:.3s}
+.check button i{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:14px;color:transparent;transition:.3s}
+.check button.done{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+.check button.done i{background:var(--acc);border-color:var(--acc);color:#07080a}
+.check button span small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.bar{height:8px;border-radius:99px;background:var(--card);overflow:hidden;margin-top:16px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .6s}
+
+/* tier list */
+.tier{display:grid;grid-template-columns:70px 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:10px}
+.tier .t{display:grid;place-items:center;font-family:var(--head);font-weight:900;font-size:34px;color:#07080a}
+.tier .items{background:var(--card);padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tier .items span{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px}
+.tier .why{width:100%;color:var(--mute);font-size:13px;margin-top:2px}
+
+/* months */
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:22px}
+@media(min-width:760px){.months{grid-template-columns:repeat(12,1fr)}}
+.months button{padding:12px 0;border-radius:10px;background:var(--card);border:1px solid var(--line);font-family:var(--mono);font-size:12px;transition:.25s}
+.months button.on{background:var(--acc);color:#07080a;border-color:var(--acc);font-weight:800}
+.season{margin-top:16px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.season div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.season div b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.15em;margin-bottom:6px}
+.hot b{color:var(--acc)}.cold b{color:var(--mute)}
+
+/* shot list */
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px}
+.shot{aspect-ratio:3/4;border-radius:16px;background:linear-gradient(170deg,#eef1f4,#d5dbe2);color:#0b0d10;padding:12px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .35s}
+.shot:hover{transform:translateY(-4px) rotate(-1deg)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.shot:hover img{transform:scale(1.06)}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#00000055 0%,transparent 30%,transparent 55%,#000000cc 100%)}
+.shot .no,.shot .lb{position:relative;z-index:1}
+.shot .no{font-family:var(--head);font-weight:900;font-size:28px;color:#fff}
+.shot .lb{font-weight:800;font-size:14px;color:#fff}
+.shot .lb small{display:block;font-weight:500;font-size:12px;color:#d5dde6}
+
+/* builder */
+.builder{display:grid;gap:12px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.builder label{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--mute)}
+.builder select{appearance:none;-webkit-appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b89bff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line);border-radius:12px;padding:14px;font-weight:700;font-size:15px}
+.out{margin-top:16px;background:var(--card);border:1px dashed var(--acc);border-radius:16px;padding:18px;font-family:var(--mono);font-size:15px;line-height:1.7;color:#e9e2ff;word-break:break-word}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#07080a;font-weight:800;padding:13px 20px;border-radius:99px;margin-top:14px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+
+/* timeline */
+.tl{position:relative;margin-top:26px;display:grid;gap:12px}
+@media(min-width:860px){.tl{grid-template-columns:2fr 5fr 2fr}}
+.tl .seg{border-radius:18px;padding:20px;position:relative;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.tl .seg .time{font-family:var(--mono);font-size:12px;letter-spacing:.15em;color:var(--acc)}
+.tl .seg h3{margin:8px 0}
+.tl .seg p{color:var(--mute);font-size:15px}
+.tl .seg::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--acc)}
+.slide.on .tl .seg::after{animation:grow 2.4s cubic-bezier(.4,0,.2,1) forwards}
+.slide.on .tl .seg:nth-child(2)::after{animation-delay:.8s}.slide.on .tl .seg:nth-child(3)::after{animation-delay:1.6s}
+@keyframes grow{to{width:100%}}
+
+/* topics */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.filters button{padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700;transition:.25s}
+.filters button.on{background:var(--acc);color:#07080a;border-color:var(--acc)}
+.topics{display:grid;gap:10px;margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:.3s}
+.topic .cat{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--acc);text-transform:uppercase}
+.topic .h{font-weight:800;margin-top:6px}
+.topic .how{color:var(--mute);font-size:13px;margin-top:6px}
+.topic.hide{display:none}
+
+/* table */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;margin-top:22px;font-size:14.5px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tbl th,.tbl td{padding:13px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl th{background:var(--card2);font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--acc);text-transform:uppercase}
+.tbl td{background:var(--card)}
+.tbl tr:last-child td{border-bottom:0}
+.tblwrap{overflow-x:auto}
+
+/* weeks */
+.weeks{display:grid;gap:12px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.week{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.week h3{color:var(--acc);margin-bottom:10px}
+.week .check{margin-top:0;gap:8px}
+.week .check button{padding:10px 12px;font-size:14px}
+.week .check button i{width:22px;height:22px}
+
+/* quote */
+.quote{font-family:var(--head);font-weight:900;text-transform:uppercase;font-size:clamp(40px,8vw,110px);line-height:.95;letter-spacing:-.02em}
+.quote .q{color:var(--acc2);font-size:1.4em;line-height:0}
+.quote .w{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);transition:.7s cubic-bezier(.2,.8,.2,1)}
+.slide.on .quote .w{opacity:1;transform:none}
+
+/* cover */
+.cover h1 .l{display:block;overflow:hidden}
+.cover h1 .l span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.slide.on.cover h1 .l span{transform:none}
+.cover h1 .l:nth-child(2) span{transition-delay:.1s}.cover h1 .l:nth-child(3) span{transition-delay:.2s}
+.mq{position:absolute;left:0;right:0;bottom:96px;overflow:hidden;opacity:.9;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+.mq .tr{display:flex;gap:40px;width:max-content;animation:mq 30s linear infinite}
+.mq span{font-family:var(--head);font-weight:900;text-transform:uppercase;font-size:28px;white-space:nowrap;color:transparent;-webkit-text-stroke:1px #3c4652}
+.mq span:nth-child(3n){color:var(--ice);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+.faqcall{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:14px 18px;border-radius:16px;border:1px dashed var(--ice);background:#9fd8ff10;font-weight:700;text-align:left}
+.faqcall .ar{width:34px;height:34px;border-radius:50%;background:var(--ice);color:#07080a;display:grid;place-items:center;animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+
+/* toc */
+.toc{display:grid;gap:12px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.toc button{text-align:left;border-radius:20px;padding:22px;border:1px solid var(--line);background:var(--card);position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.toc button:hover{transform:translateY(-4px);border-color:var(--acc)}
+.toc button .no{font-family:var(--head);font-weight:900;font-size:56px;line-height:.9;color:var(--acc)}
+.toc button h3{margin-top:10px}
+.toc button p{color:var(--mute);font-size:14px;margin-top:6px}
+.toc button::after{content:"→";position:absolute;right:20px;top:20px;color:var(--acc);font-size:22px}
+
+/* faq */
+.faqtools{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px 15px 44px;font-size:16px}
+.search input:focus{outline:2px solid var(--ice);border-color:transparent}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%)}
+.faq{margin-top:16px;display:grid;gap:8px}
+.qa{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;transition:border-color .3s}
+.qa.open{border-color:var(--ice)}
+.qa button{width:100%;display:flex;gap:14px;align-items:center;justify-content:space-between;text-align:left;padding:17px 18px;font-weight:700;font-size:16px}
+.qa button .cat{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ice);display:block;margin-bottom:4px;font-weight:400}
+.qa .pl{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .4s,background .3s}
+.qa.open .pl{transform:rotate(45deg);background:var(--ice);color:#07080a;border-color:var(--ice)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 18px 18px;color:#cdd6df;font-size:15.5px}
+.qa.hide{display:none}
+.empty{color:var(--mute);padding:20px 4px;display:none}
+
+/* chrome */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,40px);pointer-events:none}
+.top>*{pointer-events:auto}
+.logo{font-family:var(--head);font-weight:900;letter-spacing:.3em;font-size:12px}
+.logo i{font-style:normal;color:var(--ice)}
+.topbtns{display:flex;gap:8px}
+.chip{border:1px solid var(--line);background:#12161c;border-radius:99px;padding:9px 14px;font-size:13px;font-weight:700}
+.chip.faqb{border-color:var(--ice);color:var(--ice)}
+.prog{position:fixed;top:0;left:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--ice),var(--violet),var(--coral));transition:width .6s}
+.ctrl{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:8px;background:#12161cf5;border:1px solid var(--line);border-radius:99px;padding:6px;box-shadow:0 20px 50px -10px #000}
+.ctrl button.arr{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card2);transition:.2s}
+.ctrl button.arr:hover{background:var(--ice);color:#07080a}
+.ctrl button.arr:disabled{opacity:.3;pointer-events:none}
+.ctrl .cnt{font-family:var(--mono);font-size:12px;letter-spacing:.08em;padding:0 10px;min-width:150px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.ctrl .cnt b{color:var(--ice)}
+.menu{position:fixed;inset:0;z-index:70;background:#07080af2;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:80px clamp(18px,6vw,90px) 40px;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .4s}
+.menu.open{opacity:1;pointer-events:auto}
+.menu .close{position:absolute;top:16px;right:clamp(16px,4vw,40px)}
+.menu ol{list-style:none;max-width:900px;margin:0 auto;display:grid;gap:4px}
+.menu li button{width:100%;text-align:left;display:flex;gap:16px;align-items:baseline;padding:12px 10px;border-radius:12px;transition:.2s}
+.menu li button:hover,.menu li button.cur{background:#ffffff0d}
+.menu li .mn{font-family:var(--mono);font-size:12px;color:var(--mute);width:28px;flex:none}
+.menu li .mt{font-weight:700;font-size:17px}
+.menu li.ch{margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;padding:0 10px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,40px);opacity:0;background:var(--ice);color:#07080a;font-weight:800;padding:11px 20px;border-radius:99px;z-index:80;transition:.4s cubic-bezier(.3,1.4,.5,1)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.swipehint{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:49;font-family:var(--mono);font-size:11px;letter-spacing:.15em;color:var(--mute);transition:opacity .6s}
+@media(hover:hover){.swipehint{display:none}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.slide .a,.stag>*,.quote .w{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="prog" id="prog"></div>
+<div class="top"><div class="logo">RESELL<i>·</i>KIT <span style="color:var(--mute);letter-spacing:.2em">RESELLER PACK</span></div>
+  <div class="topbtns"><button class="chip faqb" data-go="faq">FAQ</button><button class="chip" id="menuBtn">☰ Contents</button></div></div>
+
+<div class="deck" id="deck">
+
+<!-- 0 COVER -->
+<section class="slide cover" data-c="1" data-t="Cover">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">Reseller Pack · the step-by-step guide</div>
+    <h1><span class="l"><span>From zero</span></span><span class="l"><span>to <em>sold.</em></span></span></h1>
+    <p class="lead a" style="margin-top:22px">Step by step: what to buy, where to buy it, how to list it, which hashtags to use, and how to sell it with short videos. Anywhere in Europe.</p>
+    <div class="a"><button class="faqcall" data-go="faq"><span class="ar">↓</span><span>Got a question? <span style="color:var(--ice)">All the answers are at the end</span>. Tap here to jump to the FAQ.</span></button></div>
+  </div></div>
+  <div class="mq" aria-hidden="true"><div class="tr" id="mq"></div></div>
+</section>
+
+<!-- 1 TOC -->
+<section class="slide" data-c="1" data-t="Contents">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">Contents</div>
+    <h2 class="a">6 chapters. <em>One system.</em></h2>
+    <div class="toc stag" id="toc"></div>
+  </div></div>
+</section>
+
+
+<!-- PACK CONTENTS -->
+<section class="slide" data-c="1" data-t="What's in your pack">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">Your Reseller Pack</div>
+    <h2 class="a">3 things. <em>All yours.</em></h2>
+    <div class="grid g3 stag">
+      <div class="card"><div class="n">01 · YOU'RE IN IT</div><h3 style="margin-top:10px">The guide</h3><p>6 chapters, step by step: what to buy, how to list, hashtags, videos, and a 30-day plan. Plus a calculator, a hashtag builder and a full FAQ.</p><button class="btn ghost" id="goCh1">Start chapter 1 →</button></div>
+      <div class="card"><div class="n">02 · PDF · 26 PAGES</div><h3 style="margin-top:10px">Listing Pack</h3><p>100 video hooks, 50 copy-paste listings, 30 hashtag sets, a measurement guide and 20 buyer replies in English and German.</p><a class="btn" href="files/Resell-Kit-Listing-Pack.pdf" download style="text-decoration:none">Download PDF ↓</a></div>
+      <div class="card"><div class="n">03 · PERSONAL</div><h3 style="margin-top:10px">Support</h3><p>Stuck or unsure? Ask any reselling question (pricing, a legit check, a listing) and get a real answer.</p><a class="btn ghost" id="supportBtn" href="https://t.me/xdhtgxd" target="_blank" rel="noopener" style="text-decoration:none">Telegram →</a> <a class="btn ghost" href="mailto:silkvaultuser@gmail.com" style="text-decoration:none">Email →</a><p style="font-size:13px;margin-top:10px">Telegram @xdhtgxd · silkvaultuser@gmail.com</p></div>
+    </div>
+  </div></div>
+</section>
+<!-- CH1 -->
+<section class="slide" data-c="1" data-ch="Chapter 1 · Start" data-t="Chapter 1: Start">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="bignum">01</div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">Chapter 01</div>
+    <h1 class="a">Start <em>right.</em></h1>
+    <p class="lead a" style="margin-top:20px">How reselling makes money, what you need before your first buy, and the rules you can't skip.</p>
+  </div></div>
+</section>
+
+<section class="slide" data-c="1" data-t="How reselling makes money">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">1.1 · The money</div>
+    <h2 class="a">Buy under the market. <em>Sell at the market.</em></h2>
+    <div class="formula a"><span>Sold price</span><b>−</b><span>Buy price</span><b>−</b><span>Fees</span><b>−</b><span>Shipping & supplies</span><b>=</b><span class="res">Profit</span></div>
+    <p class="lead a" style="margin-top:26px">Try it. Change the numbers:</p>
+    <div class="calc a">
+      <label>BUY PRICE €<input type="number" id="cb" value="40" min="0"></label>
+      <label>SOLD PRICE €<input type="number" id="cs" value="160" min="0"></label>
+      <label>FEES %<input type="number" id="cf" value="0" min="0" max="40"></label>
+      <label>SHIPPING & BAGS €<input type="number" id="csh" value="3" min="0"></label>
+    </div>
+    <div class="result a"><div><small>YOUR PROFIT</small><div class="v" id="rp">€117</div></div><div><small>RETURN ON MONEY</small><div class="v" id="rr">293%</div></div></div>
+  </div></div>
+</section>
+
+<section class="slide" data-c="1" data-t="Your setup checklist">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">1.2 · Setup</div>
+    <h2 class="a">Before your <em>first buy.</em></h2>
+    <p class="lead a">Tick them off. Your progress is saved on this device.</p>
+    <div class="check stag" data-key="setup">
+      <button><i>✓</i><span>Accounts on Vinted + eBay (Depop optional)<small>Same username everywhere, clear profile photo</small></span></button>
+      <button><i>✓</i><span>A photo spot by a window<small>Plain wall or door, hanger hook, daylight</small></span></button>
+      <button><i>✓</i><span>Tape measure (cm)<small>Measurements = fewer returns</small></span></button>
+      <button><i>✓</i><span>Shipping bags + tape<small>Reuse clean boxes, buy mailer bags in bulk</small></span></button>
+      <button><i>✓</i><span>Lint roller + steamer (or iron)<small>Fresh-looking items sell faster</small></span></button>
+      <button><i>✓</i><span>A tracking sheet<small>Item, buy price, sold price, fees, profit</small></span></button>
+      <button><i>✓</i><span>Starting budget: €100–200<small>Never spend money you need for rent</small></span></button>
+    </div>
+    <div class="bar"><i id="setupBar"></i></div>
+  </div></div>
+</section>
+
+<section class="slide" data-c="1" data-t="Rules you can't skip">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">1.3 · Rules</div>
+    <h2 class="a">The <em>non-negotiables.</em></h2>
+    <div class="grid g3 stag">
+      <div class="card"><div class="ic"><svg><use href="#i-stop"/></svg></div><h3>Originals only</h3><p>Selling fakes is illegal in the EU and gets your accounts banned. If you can't verify it, don't buy it.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-chart"/></svg></div><h3>30 sales / €2,000</h3><p>Under the EU rule DAC7, platforms report sellers who reach 30 sales or €2,000 a year to the tax office.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-bank"/></svg></div><h3>Hobby vs. business</h3><p>Selling your own old clothes is usually private. Buying to resell regularly counts as a business. Register it in your country.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-hand"/></svg></div><h3>Stay on the platform</h3><p>Never take payment outside the app. Platform protection keeps you and the buyer safe.</p></div>
+    </div>
+    <p class="note a">This is general information, not tax or legal advice. Rules differ by country, so check with your local tax office or an advisor.</p>
+  </div></div>
+</section>
+
+<!-- QUOTE -->
+<section class="slide" data-c="q" data-t="Quote">
+  <div class="blob b1" style="opacity:.12"></div><div class="blob b2"></div>
+  <div class="inner"><div class="wrap">
+    <div class="quote" data-q="Profit is made when you buy. Not when you sell."></div>
+    <p class="mono a" style="margin-top:28px;color:var(--mute);letter-spacing:.2em;font-size:12px">— RESELL KIT RULE #1</p>
+  </div></div>
+</section>
+
+<!-- CH2 -->
+<section class="slide" data-c="2" data-ch="Chapter 2 · What to buy" data-t="Chapter 2: What to buy">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="bignum">02</div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">Chapter 02</div>
+    <h1 class="a">What to <em>buy.</em></h1>
+    <p class="lead a" style="margin-top:20px">Brands that sell, when they sell, how to check they're real, and where to find them cheap.</p>
+  </div></div>
+</section>
+
+<section class="slide" data-c="2" data-t="Brand tier list">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">2.1 · Brands</div>
+    <h2 class="a">The <em>tier list.</em></h2>
+    <p class="lead a">Known all over the world, easy to resell. Start with A and B tiers. They need less money and carry less fake risk.</p>
+    <div class="stag" style="margin-top:20px">
+      <div class="tier"><div class="t" style="background:#ff7a6b">S</div><div class="items"><span>Moncler</span><span>Canada Goose</span><span>Stone Island</span><span>Arc'teryx</span><div class="why">Highest profit per piece. Higher buy price and more fakes around, so legit-check every time.</div></div></div>
+      <div class="tier"><div class="t" style="background:#ffc65a">A</div><div class="items"><span>The North Face Nuptse</span><span>Ralph Lauren</span><span>True Religion</span><span>Carhartt</span><span>Nike Tech Fleece</span><div class="why">Steady demand, sells fast, good margins.</div></div></div>
+      <div class="tier"><div class="t" style="background:#c8ff5a">B</div><div class="items"><span>Adidas track jackets</span><span>Lacoste</span><span>Levi's</span><span>Tommy Hilfiger</span><span>Nike vintage</span><div class="why">Cheap to buy, often found in bundles. Perfect for learning.</div></div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-c="2" data-t="What sells when">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">2.2 · Seasons</div>
+    <h2 class="a">Buy <em>off-season.</em> Sell in season.</h2>
+    <p class="lead a">Tap a month to see what to buy and what to list.</p>
+    <div class="months a" id="months"></div>
+    <div class="season a" id="season"></div>
+  </div></div>
+</section>
+
+<section class="slide" data-c="2" data-t="Legit check basics">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">2.3 · Legit check</div>
+    <h2 class="a">5 checks <em>before you pay.</em></h2>
+    <div class="grid g3 stag">
+      <div class="card"><div class="n">CHECK 01</div><h3 style="margin-top:8px">Labels & fonts</h3><p>Compare the inner labels with photos of a confirmed original. Wrong fonts, spacing or spelling are the #1 giveaway.</p></div>
+      <div class="card"><div class="n">CHECK 02</div><h3 style="margin-top:8px">Authenticity codes</h3><p>Brands like Moncler and Canada Goose use authenticity labels or codes. Check them the way the brand explains on its own website.</p></div>
+      <div class="card"><div class="n">CHECK 03</div><h3 style="margin-top:8px">Stitching</h3><p>Originals have even, tight, straight stitching. Loose threads and wavy lines are red flags.</p></div>
+      <div class="card"><div class="n">CHECK 04</div><h3 style="margin-top:8px">Hardware</h3><p>Zips, buttons and snaps should be heavy, smooth and often branded. Cheap, light metal is a warning sign.</p></div>
+      <div class="card"><div class="n">CHECK 05</div><h3 style="margin-top:8px">Price too good</h3><p>A "new" Moncler for €60 is not a deal. If the price is way under market, assume fake until proven otherwise.</p></div>
+      <div class="card" style="background:linear-gradient(135deg,var(--coral),#ff3d8b);color:#07080a"><h3>Still not sure?</h3><p style="color:#07080a;opacity:.8">Ask the brand community, use a paid legit-check service, or just walk away. Passing on one deal costs nothing.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-c="2" data-t="Where to buy">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">2.4 · Sourcing</div>
+    <h2 class="a">Where to <em>buy cheap.</em></h2>
+    <div class="grid g3 stag">
+      <div class="card"><div class="ic"><svg><use href="#i-store"/></svg></div><h3>Second-hand chains</h3><p>Humana and local charity shops. Go on restock days and check jackets first.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-scale"/></svg></div><h3>Kilo stores</h3><p>Pay by weight. Light, pricey pieces (polos, tees, track jackets) are the win.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-box"/></svg></div><h3>Online bundles</h3><p>Search "bundle", "lot", "Konvolut", "lot vêtements". Brands hide in cheap lots.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-sun"/></svg></div><h3>Flea markets</h3><p>Come early with cash. Ask: "More jackets in the car?"</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-globe"/></svg></div><h3>Japan via proxy</h3><p>Mercari and Yahoo Auctions via Buyee. Count shipping and import tax first.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-search"/></svg></div><h3>Underpriced listings</h3><p>Search badly written listings ("jacket blue size L") with no brand in the title. Fewer people find them.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- QUOTE -->
+<section class="slide" data-c="q" data-t="Quote">
+  <div class="blob b2"></div>
+  <div class="inner"><div class="wrap">
+    <div class="quote" data-q="Price by what sold. Not by what you hope."></div>
+    <p class="mono a" style="margin-top:28px;color:var(--mute);letter-spacing:.2em;font-size:12px">— RESELL KIT RULE #2</p>
+  </div></div>
+</section>
+
+<!-- CH3 -->
+<section class="slide" data-c="3" data-ch="Chapter 3 · List & sell" data-t="Chapter 3: List & sell">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="bignum">03</div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">Chapter 03</div>
+    <h1 class="a">List it. <em>Sell it.</em></h1>
+    <p class="lead a" style="margin-top:20px">Photos, titles, descriptions, prices and platforms: the exact way to turn an item into a sale.</p>
+  </div></div>
+</section>
+
+<section class="slide" data-c="3" data-t="The 8-photo formula">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">3.1 · Photos</div>
+    <h2 class="a">The <em>8-photo</em> formula.</h2>
+    <p class="lead a">Daylight, plain background, same order every time. Photo 1 decides if anyone clicks.</p>
+    <div class="shots stag" id="shots"></div>
+  </div></div>
+</section>
+
+<section class="slide" data-c="3" data-t="Title & description formula">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">3.2 · Words</div>
+    <h2 class="a">Titles that <em>get found.</em></h2>
+    <div class="formula a"><span>Brand</span><b>+</b><span>Model</span><b>+</b><span>Item</span><b>+</b><span>Size</span><b>+</b><span class="res">Key detail</span></div>
+    <div class="split" style="margin-top:22px">
+      <div class="card a" style="--acc:var(--coral)"><div class="n">✕ BEFORE</div><h3 style="margin-top:8px;text-transform:none">"nice jacket"</h3><p>No brand, no size. Search will never show it.</p></div>
+      <div class="card a"><div class="n">✓ AFTER</div><h3 style="margin-top:8px;text-transform:none">"Moncler Maya down jacket · Size 2 (M) · Navy"</h3><p>Exactly what buyers type into search.</p></div>
+    </div>
+    <h3 class="a" style="margin-top:30px;color:var(--acc)">Description in 5 lines</h3>
+    <div class="grid g4 stag">
+      <div class="card"><div class="n">LINE 1</div><p style="color:var(--text)">Brand, model, size</p></div>
+      <div class="card"><div class="n">LINE 2</div><p style="color:var(--text)">Original + where from</p></div>
+      <div class="card"><div class="n">LINE 3</div><p style="color:var(--text)">Honest condition and flaws</p></div>
+      <div class="card"><div class="n">LINE 4</div><p style="color:var(--text)">Measurements in cm</p></div>
+      <div class="card"><div class="n">LINE 5</div><p style="color:var(--text)">Shipping + bundle offer</p></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-c="3" data-t="Pricing ladder">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">3.3 · Pricing</div>
+    <h2 class="a">The pricing <em>ladder.</em></h2>
+    <p class="lead a">First find the market price: average of the last 10 SOLD items (eBay → filter "Sold items"). Then climb down:</p>
+    <div class="grid g4 stag">
+      <div class="card"><div class="big">+15%</div><h3 style="margin-top:10px">Day 1</h3><p>List a bit above market. That leaves room for offers.</p></div>
+      <div class="card"><div class="big">0%</div><h3 style="margin-top:10px">Day 7</h3><p>No sale? Drop to market price.</p></div>
+      <div class="card"><div class="big">−10%</div><h3 style="margin-top:10px">Day 14</h3><p>Send an offer to everyone who liked it.</p></div>
+      <div class="card"><div class="big">♻︎</div><h3 style="margin-top:10px">Day 30</h3><p>Re-shoot photo 1, rewrite the title, relist. Or bundle it.</p></div>
+    </div>
+    <p class="note a"><b>Fast cash or max profit?</b> Need money back quickly? Start at market price. Rare piece in season? Hold firm. The right buyer will come.</p>
+  </div></div>
+</section>
+
+<section class="slide" data-c="3" data-t="Which platform">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap wtop">
+    <div class="kick a">3.4 · Platforms</div>
+    <h2 class="a">Where to <em>sell what.</em></h2>
+    <div class="tblwrap a"><table class="tbl">
+      <tr><th>Platform</th><th>Best for</th><th>Buyers</th><th>Tip</th></tr>
+      <tr><td><b>Vinted</b></td><td>Everyday branded pieces €15–300</td><td>Huge audience across Europe</td><td>Sellers usually pay no selling fee, buyers pay protection. Use bundle discounts.</td></tr>
+      <tr><td><b>eBay</b></td><td>Higher-value items, rare pieces</td><td>Collectors, international buyers</td><td>Auctions work for rare items. Fees depend on your country, so check them first.</td></tr>
+      <tr><td><b>Depop</b></td><td>Y2K, streetwear, vintage</td><td>Young, style-driven</td><td>Styled photos on a person sell better than flat lays.</td></tr>
+      <tr><td><b>Local marketplaces</b></td><td>Bulky items, local pickup</td><td>Locals (Kleinanzeigen, Leboncoin, Subito)</td><td>Cash on pickup only. Never ship first without payment.</td></tr>
+      <tr><td><b>TikTok Shop</b></td><td>Selling straight from videos</td><td>Your followers</td><td>Check availability and rules in your country.</td></tr>
+    </table></div>
+    <p class="note a">Fees and rules change. Check each platform's current fee page before you set your prices.</p>
+  </div></div>
+</section>
+
+<section class="slide" data-c="3" data-t="Ship & get 5 stars">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">3.5 · After the sale</div>
+    <h2 class="a">Ship fast. <em>Get 5 stars.</em></h2>
+    <div class="grid g3 stag">
+      <div class="card"><div class="ic"><svg><use href="#i-bolt"/></svg></div><h3>Ship within 48h</h3><p>Speed shows up in reviews more than anything else.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-sparkle"/></svg></div><h3>Clean & folded</h3><p>Lint-roll, fold neatly, put it in a clean bag. Add a small sticker or thank-you note.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-camera"/></svg></div><h3>Photo before sealing</h3><p>Proof of condition if there's ever a dispute.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-chat"/></svg></div><h3>Message the buyer</h3><p>"Shipped today, here's your tracking." Buyers who feel looked after leave reviews.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-star"/></svg></div><h3>Ask for the review</h3><p>"If you're happy, a review would really help me." Most people just forget.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-repeat"/></svg></div><h3>Turn buyers into fans</h3><p>Follow them back. Send a discount when you list something in their size.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- CH4 -->
+<section class="slide" data-c="4" data-ch="Chapter 4 · Hashtags" data-t="Chapter 4: Hashtags">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="bignum">04</div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">Chapter 04</div>
+    <h1 class="a">Hash<em>tags.</em></h1>
+    <p class="lead a" style="margin-top:20px">How they work, how many to use, and a builder that writes your set for you.</p>
+  </div></div>
+</section>
+
+<section class="slide" data-c="4" data-t="How hashtags work">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">4.1 · The system</div>
+    <h2 class="a">The <em>1-2-1</em> rule.</h2>
+    <p class="lead a">On TikTok, 3–5 relevant hashtags beat 30 random ones. Mix them like this:</p>
+    <div class="grid g3 stag">
+      <div class="card"><div class="big">1</div><h3 style="margin-top:8px">Broad</h3><p>Big topic, big audience.</p><div style="margin-top:10px"><span class="tagchip">#reselling</span><span class="tagchip">#thrifting</span></div></div>
+      <div class="card"><div class="big">2</div><h3 style="margin-top:8px">Niche</h3><p>Smaller, but people who actually care.</p><div style="margin-top:10px"><span class="tagchip">#vintedtips</span><span class="tagchip">#resellertips</span></div></div>
+      <div class="card"><div class="big">1</div><h3 style="margin-top:8px">Brand / item</h3><p>What's in the video.</p><div style="margin-top:10px"><span class="tagchip">#moncler</span><span class="tagchip">#truereligion</span></div></div>
+    </div>
+    <div class="grid g2 stag">
+      <div class="card"><h3>On TikTok</h3><p>Hashtags tell TikTok who to show the video to. The words in your caption and on screen matter just as much, so say the brand out loud and in text.</p></div>
+      <div class="card"><h3>On Vinted / Depop</h3><p>Put the important words (brand, model, style) in the title and description. A few style tags at the end (#y2k #oldmoney) help people browsing by style.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-c="4" data-t="Hashtag builder">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">4.2 · Builder</div>
+    <h2 class="a">Build your <em>set.</em></h2>
+    <p class="lead a">Pick what you're posting. Copy the result.</p>
+    <div class="builder a">
+      <label>WHERE<select id="hwhere"><option value="tt">TikTok / Reels video</option><option value="vi">Vinted / Depop listing</option></select></label>
+      <label>BRAND<select id="hbrand"></select></label>
+      <label>STYLE<select id="hstyle"></select></label>
+      <label>COUNTRY<select id="hcountry"></select></label>
+    </div>
+    <div class="out a" id="hout"></div>
+    <div class="a"><button class="btn" id="hcopy">Copy hashtags</button></div>
+  </div></div>
+</section>
+
+<!-- QUOTE -->
+<section class="slide" data-c="q" data-t="Quote">
+  <div class="blob b1" style="opacity:.1"></div><div class="blob b2"></div>
+  <div class="inner"><div class="wrap">
+    <div class="quote" data-q="Nobody buys what they never see."></div>
+    <p class="mono a" style="margin-top:28px;color:var(--mute);letter-spacing:.2em;font-size:12px">— RESELL KIT RULE #3</p>
+  </div></div>
+</section>
+
+<!-- CH5 -->
+<section class="slide" data-c="5" data-ch="Chapter 5 · Videos" data-t="Chapter 5: Sell with videos">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="bignum">05</div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">Chapter 05</div>
+    <h1 class="a">Sell with <em>videos.</em></h1>
+    <p class="lead a" style="margin-top:20px">Short videos send buyers to your listings for free. Here's how to make them, what to post, and when.</p>
+  </div></div>
+</section>
+
+<section class="slide" data-c="5" data-t="Set up your account">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">5.1 · Account</div>
+    <h2 class="a">An account <em>people follow.</em></h2>
+    <div class="grid g2 stag">
+      <div class="card"><div class="ic"><svg><use href="#i-target"/></svg></div><h3>One niche</h3><p>"Branded second-hand clothes" beats "a bit of everything". TikTok needs to understand who to show you to.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-tag"/></svg></div><h3>Clear name</h3><p>Short and easy to say: the brand style you sell + something personal. Same name on Vinted and TikTok.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-pen"/></svg></div><h3>Bio in 3 parts</h3><p>Who you are · what they get · link. Example: "Branded finds 👕 | New drops daily | Shop ↓"</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-link"/></svg></div><h3>Link to your shop</h3><p>Vinted or Depop profile in the bio. Pin your 3 best videos.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-eyeoff"/></svg></div><h3>No face needed</h3><p>Hands, items, screen recordings and text on screen work perfectly.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-music"/></svg></div><h3>Trending sounds</h3><p>Use them low under your voice or text. Business accounts can only use the commercial music library.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-c="5" data-t="The video formula">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">5.2 · Formula</div>
+    <h2 class="a">Hook. Value. <em>Action.</em></h2>
+    <p class="lead a">Every good 15–30 second video has 3 parts. Watch the bars fill:</p>
+    <div class="tl stag">
+      <div class="seg"><div class="time">0–2 SEC</div><h3>Hook</h3><p>Big text plus the most interesting frame. "I paid €8 for this."</p></div>
+      <div class="seg"><div class="time">2–20 SEC</div><h3>Value</h3><p>Show the item, the story, the numbers or the tip. Cut every 1–2 seconds, with subtitles on screen.</p></div>
+      <div class="seg"><div class="time">LAST 3 SEC</div><h3>Action</h3><p>"Link in bio", "Follow for part 2", or "Comment your size".</p></div>
+    </div>
+    <div class="grid g3 stag">
+      <div class="card"><h3>Vertical 9:16</h3><p>Full screen, good light, steady phone.</p></div>
+      <div class="card"><h3>Text on screen</h3><p>Most people watch without sound.</p></div>
+      <div class="card"><h3>Loop it</h3><p>Make the end flow into the start so people watch twice.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-c="5" data-t="30 video topics">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap wtop">
+    <div class="kick a">5.3 · Ideas</div>
+    <h2 class="a">30 video <em>topics.</em></h2>
+    <p class="lead a">Never run out of ideas. Filter by type:</p>
+    <div class="filters a" id="tfil"></div>
+    <div class="topics a" id="topics"></div>
+  </div></div>
+</section>
+
+<section class="slide" data-c="5" data-t="When & how often to post">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">5.4 · Posting</div>
+    <h2 class="a">Post like a <em>machine.</em></h2>
+    <div class="grid g4 stag">
+      <div class="card"><div class="big">1–2</div><h3 style="margin-top:8px">Videos a day</h3><p>Consistency beats perfection. Batch-film once a week.</p></div>
+      <div class="card"><div class="big">12–14</div><h3 style="margin-top:8px">Lunch window</h3><p>Local time. People scroll on breaks.</p></div>
+      <div class="card"><div class="big">18–21</div><h3 style="margin-top:8px">Evening window</h3><p>The strongest time for most audiences.</p></div>
+      <div class="card"><div class="big">30 min</div><h3 style="margin-top:8px">Stay online</h3><p>Reply to comments right after posting to boost the start.</p></div>
+    </div>
+    <h3 class="a" style="margin-top:30px;color:var(--acc)">Read your numbers</h3>
+    <div class="grid g3 stag">
+      <div class="card"><h3>Viewers drop at 0–2 sec?</h3><p>The hook is weak. Change the first frame and text.</p></div>
+      <div class="card"><h3>Views but no follows?</h3><p>Add a series ("part 2 tomorrow") and a clear call to action.</p></div>
+      <div class="card"><h3>One video blew up?</h3><p>Make 3 more on the same topic this week.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- CH6 -->
+<section class="slide" data-c="6" data-ch="Chapter 6 · Grow" data-t="Chapter 6: Grow">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="bignum">06</div>
+  <div class="inner"><div class="wrap">
+    <div class="kick a">Chapter 06</div>
+    <h1 class="a">Grow <em>it.</em></h1>
+    <p class="lead a" style="margin-top:20px">Your weekly routine and a 30-day plan to go from first buy to steady sales.</p>
+  </div></div>
+</section>
+
+<section class="slide" data-c="6" data-t="Weekly routine">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap wtop">
+    <div class="kick a">6.1 · Routine</div>
+    <h2 class="a">Your <em>week.</em></h2>
+    <div class="tblwrap a"><table class="tbl">
+      <tr><th>Day</th><th>Task</th><th>Time</th></tr>
+      <tr><td><b>Mon</b></td><td>Check sold prices, plan what to buy</td><td>30 min</td></tr>
+      <tr><td><b>Tue</b></td><td>Sourcing: store restock day or bundles online</td><td>2 h</td></tr>
+      <tr><td><b>Wed</b></td><td>Clean, steam, photograph, measure everything</td><td>2 h</td></tr>
+      <tr><td><b>Thu</b></td><td>List items (evening = more views)</td><td>1 h</td></tr>
+      <tr><td><b>Fri</b></td><td>Batch-film the week's videos</td><td>1.5 h</td></tr>
+      <tr><td><b>Sat</b></td><td>Flea market early, then ship orders</td><td>3 h</td></tr>
+      <tr><td><b>Sun</b></td><td>Update the profit sheet, drop old prices, send offers</td><td>45 min</td></tr>
+      <tr><td><b>Daily</b></td><td>Post 1–2 videos, answer messages, ship within 48h</td><td>45 min</td></tr>
+    </table></div>
+    <p class="note a"><b>Reinvest rule:</b> for the first 3 months, put at least half of your profit back into stock. More stock means more sales means more profit.</p>
+  </div></div>
+</section>
+
+<section class="slide" data-c="6" data-t="30-day plan">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap wtop">
+    <div class="kick a">6.2 · 30 days</div>
+    <h2 class="a">Your first <em>30 days.</em></h2>
+    <p class="lead a">Tick tasks as you go. Progress is saved on this device.</p>
+    <div class="bar a"><i id="planBar"></i></div>
+    <div class="weeks stag" id="weeks"></div>
+  </div></div>
+</section>
+
+<!-- QUOTE -->
+<section class="slide" data-c="q" data-t="Quote">
+  <div class="blob b2"></div>
+  <div class="inner"><div class="wrap">
+    <div class="quote" data-q="Consistency beats luck. Every single week."></div>
+    <p class="mono a" style="margin-top:28px;color:var(--mute);letter-spacing:.2em;font-size:12px">— RESELL KIT RULE #4</p>
+  </div></div>
+</section>
+
+<!-- FAQ -->
+<section class="slide" id="faq" data-c="1" data-t="FAQ: all your questions">
+  <div class="blob b1" style="opacity:.2"></div><div class="gridbg"></div>
+  <div class="inner"><div class="wrap wtop">
+    <div class="kick a">Answers</div>
+    <h2 class="a">Every question. <em>Answered.</em></h2>
+    <p class="lead a">Tap a question to see the answer, or search.</p>
+    <div class="faqtools a">
+      <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fd8ff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="fq" type="search" placeholder="Search: fees, fakes, shipping, hashtags…"></div>
+    </div>
+    <div class="filters a" id="ffil"></div>
+    <div class="faq a" id="faqlist"></div>
+    <p class="empty" id="fempty">Nothing found. Try another word.</p>
+  </div></div>
+</section>
+
+</div>
+
+<!-- controls -->
+<div class="ctrl"><button class="arr" id="prev" aria-label="Previous">←</button><div class="cnt" id="cnt"></div><button class="arr" id="next" aria-label="Next">→</button></div>
+<div class="swipehint" id="sh">SWIPE ←  →</div>
+<div class="menu" id="menu"><button class="chip close" id="menuClose">✕ Close</button><ol id="menuList"></ol></div>
+<div class="toast" id="toast">Copied ✓</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol><symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 12l3 3 7-7"/><circle cx="12" cy="12" r="9"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M9 20v-6h6v6"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a15 15 0 0 1-3 3.5M6.5 7.5A15 15 0 0 0 3 12s4 6 9 6a9 9 0 0 0 3.5-.7"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+  <g id="jk"><path d="M70 34 Q100 22 130 34 L160 52 Q178 62 182 90 L190 168 Q191 178 181 180 L164 182 L160 118 L158 200 Q100 212 42 200 L40 118 L36 182 L19 180 Q9 178 10 168 L18 90 Q22 62 40 52 Z" fill="#1c232c"/><g fill="none" stroke="#3b4653" stroke-width="2"><path d="M42 72 Q100 82 158 72"/><path d="M41 98 Q100 108 159 98"/><path d="M41 124 Q100 134 159 124"/><path d="M41 150 Q100 160 159 150"/><path d="M42 176 Q100 186 158 176"/></g><path d="M100 42 L100 204" stroke="#c8ff5a" stroke-width="2"/></g>
+</defs></svg>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1400)}
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied ✓')).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Copied ✓')}catch(e){};a.remove()})}
+
+/* marquee */
+const B=['Moncler','Canada Goose','True Religion','Nike Tech','Stone Island','Ralph Lauren','Carhartt','The North Face','Adidas','Lacoste'];
+const mqs=B.map(b=>`<span>${b}</span><span style="color:var(--coral);-webkit-text-stroke:0">✦</span>`).join(''); $('#mq').innerHTML=mqs+mqs;
+
+/* quotes split into words */
+$$('.quote').forEach(q=>{const words=q.dataset.q.split(' ');q.innerHTML='<span class="q">“</span>'+words.map((w,i)=>`<span class="w" style="transition-delay:${.15+i*.07}s">${w}</span>`).join(' ')});
+
+/* deck */
+const deck=$('#deck'), slides=$$('.slide'); let cur=0;
+const titles=slides.map(s=>s.dataset.t);
+/* toc */
+const chapters=slides.map((s,i)=>({i,ch:s.dataset.ch,c:s.dataset.c})).filter(x=>x.ch);
+const chDesc=['Money formula, setup, rules','Brands, seasons, legit check, sourcing','Photos, titles, pricing, platforms','The 1-2-1 rule + builder','Account, formula, 30 topics, posting','Weekly routine + 30-day plan'];
+$('#toc').innerHTML=chapters.map((c,k)=>`<button data-c="${c.c}" data-goi="${c.i}"><div class="no">0${k+1}</div><h3>${c.ch.split('· ')[1]}</h3><p>${chDesc[k]}</p></button>`).join('')+`<button data-c="1" data-go="faq"><div class="no">?</div><h3>FAQ</h3><p>All answers in one place</p></button>`;
+/* menu */
+$('#menuList').innerHTML=slides.map((s,i)=>(s.dataset.ch?`<li class="ch" style="color:var(--acc)" data-c="${s.dataset.c}">${s.dataset.ch.toUpperCase()}</li>`:'')+(s.dataset.t==='Quote'?'':`<li><button data-goi="${i}"><span class="mn">${String(i+1).padStart(2,'0')}</span><span class="mt">${s.dataset.t}</span></button></li>`)).join('');
+
+function go(i){
+  i=Math.max(0,Math.min(slides.length-1,i)); cur=i;
+  deck.style.transform=`translate3d(${-i*100}vw,0,0)`;
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  slides[i].querySelector('.inner').scrollTop=0;
+  $('#cnt').innerHTML=`<b>${String(i+1).padStart(2,'0')}</b> / ${slides.length} · ${titles[i]==='Quote'?'—':titles[i]}`;
+  $('#prev').disabled=i===0; $('#next').disabled=i===slides.length-1;
+  $('#prog').style.width=((i+1)/slides.length*100)+'%';
+  $$('#menuList button').forEach(b=>b.classList.toggle('cur',+b.dataset.goi===i));
+  store.set('rk_slide',i);
+  if(i>0) $('#sh').style.opacity=0;
+}
+const idx=id=>slides.indexOf(document.getElementById(id));
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'); if(g){go(idx(g.dataset.go)); $('#menu').classList.remove('open'); return;}
+  const gi=e.target.closest('[data-goi]'); if(gi){go(+gi.dataset.goi); $('#menu').classList.remove('open');}
+});
+$('#prev').onclick=()=>go(cur-1); $('#next').onclick=()=>go(cur+1);
+$('#menuBtn').onclick=()=>$('#menu').classList.add('open'); $('#menuClose').onclick=()=>$('#menu').classList.remove('open');
+addEventListener('keydown',e=>{ if(e.target.matches('input,select,textarea')) return;
+  if(e.key==='ArrowRight'||e.key==='PageDown') go(cur+1); if(e.key==='ArrowLeft'||e.key==='PageUp') go(cur-1); if(e.key==='Escape') $('#menu').classList.remove('open');});
+
+/* wheel + trackpad: scroll the slide, then glide to the next one */
+let wLock=0, wAcc=0, wTimer;
+addEventListener('wheel',e=>{
+  if($('#menu').classList.contains('open')) return;
+  const inner=slides[cur].querySelector('.inner'); const dy=e.deltaY;
+  if(Math.abs(e.deltaX)>Math.abs(dy)) return;
+  const atBottom=inner.scrollTop+inner.clientHeight>=inner.scrollHeight-2, atTop=inner.scrollTop<=1;
+  if((dy>0&&!atBottom)||(dy<0&&!atTop)){ wAcc=0; return; }
+  e.preventDefault();
+  if(Date.now()<wLock) return;
+  wAcc+=dy; clearTimeout(wTimer); wTimer=setTimeout(()=>wAcc=0,220);
+  if(Math.abs(wAcc)>60){ go(cur+(wAcc>0?1:-1)); wAcc=0; wLock=Date.now()+850; }
+},{passive:false});
+/* swipe */
+let sx=0,sy=0,st=0;
+deck.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now()},{passive:true});
+deck.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+  if(e.target.closest('input,select,.tblwrap')) return;
+  if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.4 && Date.now()-st<700){ go(cur+(dx<0?1:-1)); }},{passive:true});
+addEventListener('resize',()=>{deck.style.transition='none';go(cur);requestAnimationFrame(()=>deck.style.transition='')});
+
+/* calculator */
+function calc(){const b=+$('#cb').value||0,s=+$('#cs').value||0,f=+$('#cf').value||0,sh=+$('#csh').value||0;
+  const p=s-b-s*f/100-sh; $('#rp').textContent=(p<0?'−€':'€')+Math.abs(Math.round(p)); $('#rr').textContent=b>0?Math.round(p/b*100)+'%':'—';}
+['#cb','#cs','#cf','#csh'].forEach(i=>$(i).addEventListener('input',calc)); calc();
+
+/* checklists */
+function bindCheck(root,key,barId){
+  const btns=[...root.querySelectorAll('button')]; const saved=store.get(key,[]);
+  const upd=()=>{const d=btns.map(b=>b.classList.contains('done')); store.set(key,d.map((v,i)=>v?i:-1).filter(x=>x>=0)); if(barId) $(barId).style.width=(d.filter(Boolean).length/btns.length*100)+'%';};
+  btns.forEach((b,i)=>{ if(saved.includes(i)) b.classList.add('done'); b.addEventListener('click',()=>{b.classList.toggle('done');upd()}); }); upd(); return upd;
+}
+bindCheck($('[data-key="setup"]'),'rk_setup','#setupBar');
+
+/* months */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const SEAS={
+  0:['Puffers & parkas (last chance, January sales)','Knits, fleece, beanies','Spring jackets & track jackets cheap','Polos & tees'],
+  1:['Puffers, knits','Track jackets start moving','Lightweight jackets & windbreakers','Late puffers (prices drop)'],
+  2:['Track jackets, windbreakers, light jackets','Jeans, sweatshirts','Polos, tees, shorts (cheap now)','Heavy puffers'],
+  3:['Windbreakers, light jackets, sneakers','Jeans, polos start','Puffers & parkas: buy off-season!','Heavy knits'],
+  4:['Polos, tees, sneakers, caps','Jeans, light layers','Puffers & parkas (cheapest now)','Fleece, beanies'],
+  5:['Polos, tees, shorts, sneakers','Bags, caps, sunglasses','Winter jackets at rock-bottom prices','Knits'],
+  6:['Polos, tees, shorts','Festival & holiday outfits','Puffers & fleece: stock up for autumn','Heavy jackets'],
+  7:['Last summer pieces, back-to-school jeans','Sweatshirts start moving','Fleece & puffers before demand','Shorts (prices fall)'],
+  8:['Jeans, sweatshirts, light jackets','Track jackets, fleece','Late summer leftovers cheap','Shorts, swimwear'],
+  9:['Puffers & parkas: season starts!','Fleece, knits, boots','Summer pieces for next year','Polos & shorts'],
+  10:['Puffers, parkas, knits: peak demand','Black Friday traffic, gifts','Summer stock cheap','Shorts'],
+  11:['Puffers, knits, beanies, scarves','Gifts: caps, bags, small items','Next spring\'s light jackets','Summer pieces'],
+};
+$('#months').innerHTML=MON.map((m,i)=>`<button data-m="${i}">${m}</button>`).join('');
+function setMonth(i){$$('#months button').forEach(b=>b.classList.toggle('on',+b.dataset.m===i));const s=SEAS[i];
+  $('#season').innerHTML=`<div class="hot"><b>LIST & PUSH NOW</b>${s[0]}</div><div class="hot"><b>ALSO SELLING</b>${s[1]}</div><div class="hot"><b>BUY CHEAP NOW</b>${s[2]}</div><div class="cold"><b>SLOW RIGHT NOW</b>${s[3]}</div>`;}
+$('#months').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setMonth(+b.dataset.m)}); setMonth(new Date().getMonth());
+
+/* shots */
+const SH=[['Front','Full item, centered'],['Back','Same angle, flipped'],['Brand label','Sharp, readable'],['Inner tags','Size + care + codes'],['Details','Zips, badge, buttons'],['Flaws','Honest close-ups'],['Measurements','Tape on the item'],['Worn or styled','Optional, sells more']];
+$('#shots').innerHTML=SH.map((s,i)=>`<div class="shot"><img src="../assets/img/shot-${i+1}.jpg" alt="${s[0]}" loading="lazy"><div class="no">0${i+1}</div><div class="lb">${s[0]}<small>${s[1]}</small></div></div>`).join('');
+
+/* hashtag builder */
+const HB={'Moncler':['#moncler','#monclerjacket'],'Canada Goose':['#canadagoose','#parka'],'The North Face':['#thenorthface','#nuptse'],'Stone Island':['#stoneisland','#stoneislandbadge'],'True Religion':['#truereligion','#bootcutjeans'],'Ralph Lauren':['#ralphlauren','#poloralphlauren'],'Nike':['#nike','#niketech'],'Adidas':['#adidas','#trackjacket'],'Carhartt':['#carhartt','#workwear'],'Lacoste':['#lacoste','#lacostepolo'],'Levi\'s':['#levis','#vintagedenim']};
+const HS={'Streetwear':['#streetwear','#fitcheck'],'Y2K':['#y2k','#y2kfashion'],'Old money':['#oldmoney','#quietluxury'],'Vintage':['#vintage','#vintageclothing'],'Gorpcore / outdoor':['#gorpcore','#outdoorstyle'],'Winter':['#winterfashion','#pufferjacket']};
+const HC={'All Europe':[],'Germany':['#vintedde','#secondhandmode'],'France':['#vintedfr','#friperie'],'Italy':['#vinteditalia','#usato'],'Spain':['#vintedespaña','#segundamano'],'Poland':['#vintedpl','#lumpeks'],'Netherlands':['#vintednl','#tweedehands'],'UK':['#vintedfinds','#thrifteduk']};
+const fill=(id,o)=>$(id).innerHTML=Object.keys(o).map(k=>`<option>${k}</option>`).join('');
+fill('#hbrand',HB);fill('#hstyle',HS);fill('#hcountry',HC);
+function build(){const w=$('#hwhere').value,b=HB[$('#hbrand').value],s=HS[$('#hstyle').value],c=HC[$('#hcountry').value];let set;
+  if(w==='tt') set=['#reselling',(c[0]||'#vintedtips'),'#resellertips',b[0]];
+  else set=[b[0],b[1],s[0],s[1],'#preloved',...(c.length?c:['#vinted','#secondhand'])];
+  $('#hout').textContent=[...new Set(set)].join(' ');}
+['#hwhere','#hbrand','#hstyle','#hcountry'].forEach(i=>$(i).addEventListener('change',build)); build();
+$('#hcopy').onclick=()=>copy($('#hout').textContent);
+
+/* topics */
+const TP=[
+ ['Flip','"I paid €__ for this. It sold for €__."','Item, receipt or tag, sold screenshot'],
+ ['Flip','From flea market to profit in 3 days','Day-by-day clips with numbers on screen'],
+ ['Flip','My best flip this month','Show the item, tell the story in 15 sec'],
+ ['Flip','The item nobody wanted, sold in 24h','Before and after listing'],
+ ['Flip','What €50 gets you at a kilo store','Haul plus the resale value of each piece'],
+ ['Tips','3 mistakes that kill your Vinted sales','Bad vs. good examples'],
+ ['Tips','How to price anything in 30 seconds','Screen recording of the sold filter'],
+ ['Tips','The 1 photo every buyer looks at first','Bad photo → good photo'],
+ ['Tips','Measurements that stop returns','Tape on the item, quick cuts'],
+ ['Tips','How I answer "lowest price?"','Chat screenshot plus your reply'],
+ ['Tips','Best day and time to list a jacket','Text over b-roll'],
+ ['Legit','Real vs. fake: spot the difference','Side-by-side tags'],
+ ['Legit','The tag that gives every fake away','Close-up macro shots'],
+ ['Legit','Don\'t buy this unless you check THIS','Hook, then one check'],
+ ['Legit','I almost bought a fake. Here\'s what saved me','Storytime over b-roll'],
+ ['Sourcing','POV: second-hand store on restock day','Walk-through clips'],
+ ['Sourcing','Thrift with me: branded only','Fast cuts, price stickers'],
+ ['Sourcing','The search word that finds hidden bundles','Screen recording'],
+ ['Sourcing','Buying from Japan: worth it?','Cost breakdown on screen'],
+ ['Sourcing','3 places to buy before everyone else','List video'],
+ ['Brands','Why your Moncler isn\'t selling','3 quick reasons'],
+ ['Brands','5 brands I always buy second-hand','Tier-list style'],
+ ['Brands','True Religion is back: what sells','Trend plus examples'],
+ ['Brands','Ralph Lauren, the safest flip','Price range examples'],
+ ['Series','Reselling lesson #__','One tip per day, same format'],
+ ['Series','Reselling with €100, day __','Ongoing challenge'],
+ ['Series','Rating your listings','Followers send theirs, you react'],
+ ['Engage','Guess what this sold for','Answer in pinned comment'],
+ ['Engage','Keep it or sell it?','Poll-style'],
+ ['Engage','Which one sells first, 1 or 2?','Two items side by side'],
+];
+const cats=['All',...new Set(TP.map(t=>t[0]))];
+$('#tfil').innerHTML=cats.map((c,i)=>`<button class="${i?'':'on'}" data-f="${c}">${c}</button>`).join('');
+$('#topics').innerHTML=TP.map((t,i)=>`<div class="topic" data-cat="${t[0]}"><div class="cat">${String(i+1).padStart(2,'0')} · ${t[0]}</div><div class="h">${t[1]}</div><div class="how">${t[2]}</div></div>`).join('');
+$('#tfil').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; $$('#tfil button').forEach(x=>x.classList.toggle('on',x===b)); $$('.topic').forEach(t=>t.classList.toggle('hide',b.dataset.f!=='All'&&t.dataset.cat!==b.dataset.f));});
+
+/* 30-day plan */
+const W=[
+ ['Week 1 · Set up',['Create Vinted + eBay accounts','Set up photo spot by the window','List 5–10 things you already own','Create your TikTok account + bio','Check sold prices for 3 brands']],
+ ['Week 2 · First buys',['Spend max €100 on 5–10 items','Photograph each with the 8-photo formula','List everything with the title formula','Post your first 5 videos','Start your profit sheet']],
+ ['Week 3 · Rhythm',['Follow the weekly routine','Post 1–2 videos every day','Drop prices on 7-day-old items','Send offers to likers','Reinvest half of your profit']],
+ ['Week 4 · Level up',['Look at your best and worst video','Make 3 more like the best one','Try one new sourcing place','Bundle slow items together','Set a goal for next month']],
+];
+$('#weeks').innerHTML=W.map((w,k)=>`<div class="week"><h3>${w[0]}</h3><div class="check" data-wk="${k}">${w[1].map(t=>`<button><i>✓</i><span>${t}</span></button>`).join('')}</div></div>`).join('');
+(function(){const all=$$('#weeks .check button'); const saved=store.get('rk_plan',[]);
+  const upd=()=>{const d=all.map(b=>b.classList.contains('done')); store.set('rk_plan',d.map((v,i)=>v?i:-1).filter(x=>x>=0)); $('#planBar').style.width=(d.filter(Boolean).length/all.length*100)+'%';};
+  all.forEach((b,i)=>{if(saved.includes(i)) b.classList.add('done'); b.addEventListener('click',()=>{b.classList.toggle('done');upd()})}); upd();})();
+
+/* FAQ */
+const FAQ=[
+ ['Start','How do I contact support?','Write on Telegram (@xdhtgxd) or email silkvaultuser@gmail.com. The buttons are on the "What\'s in your pack" slide (slide 3). Send your question with photos or a link to your listing, and you\'ll get a real answer.'],
+ ['Start','How much money do I need to start?','€100–200 is enough. Start with things you already own, then buy B-tier brands (Adidas, Levi\'s, Lacoste) that cost €5–20 second-hand. Grow your budget only from profit.'],
+ ['Start','How much can I realistically make?','It depends on your time, your budget and how consistent you are. Most people start small: a few sales a week with €10–50 profit each. Use the calculator in Chapter 1 to see what one flip makes.'],
+ ['Start','How much time does it take?','About 1 hour a day plus one sourcing trip a week. The weekly routine in Chapter 6 shows exactly where the time goes.'],
+ ['Start','Do I need to show my face on TikTok?','No. Hands, items, screen recordings and text on screen work very well. Plenty of big reselling accounts never show a face.'],
+ ['Legal','Do I need to register a business?','If you regularly buy items to resell for profit, most EU countries treat that as a business. Selling your own old clothes is usually private. Check with your local tax office.'],
+ ['Legal','What is the 30 sales / €2,000 rule?','Under the EU rule DAC7, platforms like Vinted and eBay report sellers who reach 30 sales or €2,000 in a year to the tax authorities. It doesn\'t mean you owe tax automatically, but your sales become visible.'],
+ ['Legal','Can I sell replicas if I say they are replicas?','No. Selling counterfeit branded goods is illegal in the EU even if you say so, and platforms ban accounts for it.'],
+ ['Buying','How do I know if something is fake?','Use the 5 checks in Chapter 2: labels, authenticity codes, stitching, hardware and price. If you\'re still unsure, use a legit-check service or walk away.'],
+ ['Buying','Which brand should I start with?','B-tier brands: Adidas track jackets, Levi\'s, Lacoste, Tommy Hilfiger. They\'re cheap to buy, have few fakes and sell steadily. Move up as you gain experience.'],
+ ['Buying','Is buying from Japan worth it?','It can be for clean branded pieces, but shipping and import tax can eat the profit. Calculate the full cost (item + proxy fee + shipping + tax) before you bid.'],
+ ['Buying','What should I never buy?','Items with big stains or smells, broken zips on cheap items, sizes that rarely sell (very small or very large for that brand), and anything you can\'t verify as original.'],
+ ['Selling','Vinted or eBay: where should I start?','Start on Vinted for everyday pieces. It\'s easy and has a huge audience. Use eBay for rare or high-value items and for checking sold prices.'],
+ ['Selling','My item has views but no sales. What now?','Check three things: price (compare with sold items), photo 1 (bright, clean, centered?) and title (brand + model + size?). Fix one, wait 3 days, then fix the next.'],
+ ['Selling','Should I accept lowball offers?','Counter instead: "My best is €__." If the item is 30+ days old or out of season, a lower offer can be worth taking to free up money.'],
+ ['Selling','How should I handle returns?','Accurate measurements and honest flaw photos prevent most returns. If one happens, stay polite, follow the platform\'s process and keep your photo from before sealing as proof.'],
+ ['Selling','Buyer wants to pay outside the app. OK?','Never. You lose seller protection and it\'s a common scam. Always sell through the platform.'],
+ ['Selling','How do I ship cheaply?','Use the platform\'s prepaid labels, reuse clean boxes, and buy mailer bags in bulk. Keep shipping and supplies under €2–3 per order.'],
+ ['Hashtags','How many hashtags should I use on TikTok?','3–5. Use the 1-2-1 rule: 1 broad, 2 niche, 1 brand or item. Use the builder in Chapter 4.'],
+ ['Hashtags','Do hashtags matter on Vinted?','The title and description matter most. Add a few style tags (#y2k #oldmoney #streetwear) at the end of the description to help people browsing by style.'],
+ ['Hashtags','Should I use #fyp?','It won\'t hurt, but it doesn\'t help much either. Specific hashtags and clear on-screen text do more to reach the right people.'],
+ ['Videos','How often should I post?','1–2 videos a day. Consistency matters more than perfection. Film a whole week\'s videos in one session.'],
+ ['Videos','My videos get 200 views. Is that normal?','Yes, at the start. Keep posting, improve your hook (first 2 seconds), and repeat what works. Growth usually comes in jumps, not in a straight line.'],
+ ['Videos','What makes a good hook?','A number, a mistake or a surprise: "I paid €8 for this", "Stop doing this ❌", "Real or fake?". Big text on the first frame.'],
+ ['Videos','When is the best time to post?','Around 12:00–14:00 and 18:00–21:00 local time. Then check your analytics. Your audience might be different.'],
+ ['Videos','Can I use trending music?','On a personal or creator account you can usually use trending sounds. Business accounts are limited to the commercial music library.'],
+ ['Growth','When should I raise my budget?','Once you\'ve sold most of your first batch and know what moves. Reinvest about half of your profit for the first 3 months.'],
+ ['Growth','How do I keep track of profit?','Write down every item: buy price, sold price, fees, shipping, profit. Review it every Sunday. You\'ll quickly see which brands and sources work best.'],
+];
+const fc=['All',...new Set(FAQ.map(f=>f[0]))];
+$('#ffil').innerHTML=fc.map((c,i)=>`<button class="${i?'':'on'}" data-f="${c}">${c}</button>`).join('');
+$('#faqlist').innerHTML=FAQ.map(f=>`<div class="qa" data-cat="${f[0]}"><button><span><span class="cat">${f[0].toUpperCase()}</span>${f[1]}</span><span class="pl">+</span></button><div class="ans"><div><p>${f[2]}</p></div></div></div>`).join('');
+$('#faqlist').addEventListener('click',e=>{const b=e.target.closest('.qa>button'); if(b) b.parentElement.classList.toggle('open');});
+let fcat='All';
+function ffilter(){const q=$('#fq').value.trim().toLowerCase(); let n=0;
+  $$('.qa').forEach(el=>{const ok=(fcat==='All'||el.dataset.cat===fcat)&&(!q||el.textContent.toLowerCase().includes(q)); el.classList.toggle('hide',!ok); if(ok)n++; if(q&&ok) el.classList.add('open');});
+  $('#fempty').style.display=n?'none':'block';}
+$('#fq').addEventListener('input',ffilter);
+$('#ffil').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; fcat=b.dataset.f; $$('#ffil button').forEach(x=>x.classList.toggle('on',x===b)); ffilter();});
+
+/* start */
+const start=Math.min(store.get('rk_slide',0),slides.length-1);
+go(start);
+})();
+</script>
+</body>
+</html>
